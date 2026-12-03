@@ -1,10 +1,12 @@
 // MODE PERCOBAAN: biarkan firebaseConfig kosong. Laporan hanya tersimpan di browser yang dipakai.
 // MODE ASLI: isi firebaseConfig dari proyek Firebase kamu (lihat README.md).
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: ''
+  apiKey: "AIzaSyAJvw9u9dpKiQPpLun63wtJ1_0c8X6Gcso",
+  authDomain: "suara-aman-smpn15.firebaseapp.com",
+  projectId: "suara-aman-smpn15",
+  storageBucket: "suara-aman-smpn15.firebasestorage.app",
+  messagingSenderId: "868751246273",
+  appId: "1:868751246273:web:d60e6bd439693d5566a540",
 };
 
 // Username admin = bagian depan email di Firebase: gurumolaz15@aduan.smpn15.id
