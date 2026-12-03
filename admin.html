@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Login Guru BK | Suara Aman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="atas">
+    <div class="wrap baris">
+      <a class="logo" href="index.html"><span class="gelembung-kecil" aria-hidden="true"></span>Suara Aman <small>Panel guru BK</small></a>
+      <nav><a href="index.html">Kembali ke website</a></nav>
+    </div>
+  </header>
+  <main class="wrap panel">
+    <p id="mode" class="mode" hidden><b>Mode percobaan.</b> Panel ini hanya menampilkan laporan yang dikirim dari browser ini. Sambungkan Firebase agar guru BK bisa membaca laporan dari semua siswa.</p>
+
+    <section id="masuk" class="kartu isian login" hidden>
+      <h1>Masuk guru BK</h1>
+      <form id="formMasuk" class="isian" novalidate>
+        <label>Username <input type="text" id="user" autocomplete="username"></label>
+        <label>Password <input type="password" id="pass" autocomplete="current-password"></label>
+        <p id="galat" class="pesan" role="alert" hidden></p>
+        <button class="tombol utama" type="submit">Masuk</button>
+      </form>
+    </section>
+
+    <section id="isi" hidden>
+      <div class="kepala-panel">
+        <h1>Laporan masuk</h1>
+        <div class="aksi rapat">
+          <label class="saring">Tampilkan
+            <select id="filter">
+              <option value="">Semua status</option>
+              <option value="0">Diterima</option>
+              <option value="1">Sedang ditinjau</option>
+              <option value="2">Dalam tindak lanjut</option>
+              <option value="3">Selesai</option>
+            </select>
+          </label>
+          <button class="tombol" id="muat" type="button">Muat ulang</button>
+          <button class="tombol" id="keluar" type="button">Keluar</button>
+        </div>
+      </div>
+      <p id="jumlah" class="sub"></p>
+      <div id="daftar"></div>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

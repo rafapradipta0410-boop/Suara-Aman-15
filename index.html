@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suara Aman | Aduan Bullying SMPN 15 Semarang</title>
+  <meta name="description" content="Tempat aman untuk melapor bullying di SMPN 15 Semarang. Boleh tanpa nama, dibaca guru BK.">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="atas">
+    <div class="wrap baris">
+      <a class="logo" href="#"><span class="gelembung-kecil" aria-hidden="true"></span>Suara Aman <small>SMPN 15 Semarang</small></a>
+      <nav>
+        <a href="#lapor">Lapor</a>
+        <a href="#status">Cek status</a>
+        <a href="#bantuan">Bantuan</a>
+        <a href="admin.html">Login guru BK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="label">Aduan bullying SMPN 15 Semarang</p>
+        <h1>Ceritamu penting. Kami mendengarkan.</h1>
+        <p class="lead">Kalau kamu atau temanmu dirundung, kamu tidak sendirian. Laporkan di sini, boleh tanpa nama. Guru BK yang akan membacanya dan menindaklanjuti.</p>
+        <div class="aksi">
+          <a class="tombol utama" href="#lapor">Mulai bercerita</a>
+          <a class="tombol" href="#status">Cek laporanku</a>
+        </div>
+      </div>
+      <div class="gelembung-area" aria-hidden="true">
+        <p class="gel g1">Aku berani cerita.</p>
+        <p class="gel g2">Kami mendengarkan.</p>
+        <p class="gel g3">Kita selesaikan bersama.</p>
+      </div>
+    </section>
+
+    <section class="wrap jaminan">
+      <p><b>Boleh anonim</b>Nama tidak wajib diisi.</p>
+      <p><b>Dijaga rahasia</b>Hanya guru BK yang membaca.</p>
+      <p><b>Ada kabar</b>Pantau lewat kode laporan.</p>
+    </section>
+
+    <section id="lapor" class="wrap blok">
+      <h2>Ceritakan kejadiannya</h2>
+      <p id="mode" class="mode" hidden><b>Mode percobaan.</b> Website ini belum tersambung ke penyimpanan sekolah, jadi laporan hanya tersimpan di browser ini dan belum dibaca guru BK. Kalau butuh bantuan sekarang, temui guru BK langsung.</p>
+      <p class="sub">Kolom bertanda * wajib diisi.</p>
+
+      <form id="form" class="kartu isian" novalidate>
+        <label class="centang"><input type="checkbox" id="anon"> Saya ingin melapor tanpa nama</label>
+        <div class="dua">
+          <label>Nama <input type="text" id="nama" autocomplete="off"></label>
+          <label>Kelas <input type="text" id="kelas" autocomplete="off" placeholder="Contoh: 8C"></label>
+        </div>
+        <label>Saya adalah *
+          <select id="peran">
+            <option value="">Pilih salah satu</option>
+            <option>Korban</option>
+            <option>Saksi yang melihat kejadian</option>
+            <option>Orang tua / wali</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Jenis bullying *</legend>
+          <div class="pilihan">
+            <label><input type="radio" name="jenis" value="Fisik"><span>Fisik</span></label>
+            <label><input type="radio" name="jenis" value="Verbal"><span>Verbal</span></label>
+            <label><input type="radio" name="jenis" value="Sosial"><span>Sosial</span></label>
+            <label><input type="radio" name="jenis" value="Siber"><span>Siber</span></label>
+            <label><input type="radio" name="jenis" value="Lainnya"><span>Lainnya</span></label>
+          </div>
+        </fieldset>
+        <div class="dua">
+          <label>Tanggal kejadian <input type="date" id="tanggal"></label>
+          <label>Tempat kejadian <input type="text" id="tempat" placeholder="Kantin, kelas, grup chat"></label>
+        </div>
+        <label>Apa yang terjadi? *
+          <textarea id="kronologi" rows="6" maxlength="1000" placeholder="Siapa yang terlibat, apa yang terjadi, dan sudah berapa lama."></textarea>
+          <small class="hitung"><span id="hitung">0</span>/1000</small>
+        </label>
+        <label>Kontak untuk tindak lanjut (opsional)
+          <input type="text" id="kontak" placeholder="WhatsApp atau email">
+        </label>
+        <label class="centang"><input type="checkbox" id="setuju"> Isi laporan ini benar sesuai yang saya alami atau lihat *</label>
+        <p id="pesan" class="pesan" role="alert" hidden></p>
+        <button class="tombol utama" type="submit">Kirim laporan</button>
+      </form>
+
+      <div id="hasil" class="kartu sukses" hidden tabindex="-1">
+        <h3>Laporanmu sudah terkirim</h3>
+        <p>Simpan kode ini untuk melihat kabar dari guru BK:</p>
+        <p class="kode" id="kode">-</p>
+        <div class="aksi tengah">
+          <button class="tombol" id="salin" type="button">Salin kode</button>
+          <button class="tombol" id="lagi" type="button">Buat laporan baru</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="wrap blok">
+      <h2>Cek status laporan</h2>
+      <form id="cek" class="kartu isian sebaris" novalidate>
+        <label>Kode laporan <input type="text" id="cekKode" placeholder="Contoh: SA-7K3M9X" autocomplete="off"></label>
+        <button class="tombol utama" type="submit">Cek</button>
+      </form>
+      <div id="statusHasil" class="kartu" hidden></div>
+    </section>
+
+    <section id="bantuan" class="wrap blok">
+      <h2>Butuh bantuan sekarang?</h2>
+      <div class="kartu">
+        <p>Kalau kamu merasa tidak aman, temui guru atau orang dewasa yang kamu percaya, atau datang ke Ruang BK SMPN 15 Semarang.</p>
+        <p>Layanan nasional <b>SAPA 129</b> dari Kementerian PPPA juga menerima pengaduan kekerasan terhadap anak.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><p>© 2026 SMPN 15 Semarang. Suara Aman untuk semua siswa.</p></div></footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

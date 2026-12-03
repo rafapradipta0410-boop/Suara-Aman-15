@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Hanya akun guru BK (bukan sembarang pengunjung) yang dianggap admin.
+    function guru() {
+      return request.auth != null
+        && request.auth.token.email == 'gurumolaz15@aduan.smpn15.id';
+    }
+    function kodeValid(k) { return k.matches('SA-[A-HJ-NP-Z2-9]{6}'); }
+    function teksMaks(v, n) { return v is string && v.size() <= n; }
+
+    // Laporan lengkap: siapa pun boleh MENGIRIM, hanya guru BK yang boleh MEMBACA.
+    match /laporan/{kode} {
+      allow read, update, delete: if guru();
+      allow create: if kodeValid(kode)
+        && request.resource.data.keys().hasOnly(['kode','anonim','nama','kelas','peran','jenis','tanggal','tempat','kronologi','kontak','status','tanggapan','catatan','dibuat'])
+        && request.resource.data.kode == kode
+        && request.resource.data.anonim is bool
+        && request.resource.data.status == 0
+        && request.resource.data.tanggapan == ''
+        && request.resource.data.catatan == ''
+        && request.resource.data.jenis in ['Fisik','Verbal','Sosial','Siber','Lainnya']
+        && request.resource.data.peran in ['Korban','Saksi yang melihat kejadian','Orang tua / wali']
+        && teksMaks(request.resource.data.nama, 80)
+        && teksMaks(request.resource.data.kelas, 10)
+        && teksMaks(request.resource.data.tanggal, 10)
+        && teksMaks(request.resource.data.tempat, 120)
+        && teksMaks(request.resource.data.kontak, 80)
+        && teksMaks(request.resource.data.dibuat, 40)
+        && teksMaks(request.resource.data.kronologi, 1000)
+        && request.resource.data.kronologi.size() >= 20;
+    }
+
+    // Status singkat: pelapor boleh membaca SATU dokumen jika tahu kodenya (tanpa daftar).
+    match /status/{kode} {
+      allow get: if kodeValid(kode);
+      allow create: if kodeValid(kode)
+        && request.resource.data.keys().hasOnly(['kode','jenis','dibuat','status','tanggapan'])
+        && request.resource.data.status == 0
+        && request.resource.data.tanggapan == ''
+        && existsAfter(/databases/$(database)/documents/laporan/$(kode));
+      allow update, delete: if guru();
+    }
+  }
+}
